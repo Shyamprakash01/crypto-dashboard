@@ -1,73 +1,147 @@
-# React + TypeScript + Vite
+Crypto Dashboard – CoinGecko API
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Crypto Dashboard
 
-Currently, two official plugins are available:
+## **Project Overview**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project is an **interactive cryptocurrency dashboard** built using **React + TypeScript + Tailwind CSS**, integrating **real-time data from the CoinGecko API**.
 
-## React Compiler
+It contains two main panels:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Cryptocurrency Detailed Analysis Panel** – displays historical price and trading volume over selectable timeframes (7, 14, 30 days).
+2. **Top Gainers and Losers Panel** – displays the top performing and worst performing cryptocurrencies over the last 24 hours.
 
-## Expanding the ESLint configuration
+The dashboard is fully **responsive**, clean, and interactive.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Live on Localhost:** [http://localhost:5173/](http://localhost:5173/)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## **Technologies & Libraries Used**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **React.js** + **TypeScript** – front-end framework
+- **Tailwind CSS** – styling and responsive design
+- **Recharts** – data visualization (line and bar charts)
+- **Axios** – API requests to CoinGecko
+- **CoinGecko API** – cryptocurrency market data
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## **Folder Structure**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+crypto-dashboard/
+│
+├── src/
+│ ├── api/
+│ │ └── coingecko.ts
+│ ├── components/
+│ │ ├── CryptoSelector.tsx
+│ │ ├── PriceChart.tsx
+│ │ ├── VolumeChart.tsx
+│ │ └── GainerLoserCard.tsx
+│ ├── pages/
+│ │ └── Dashboard.tsx
+│ ├── App.tsx
+│ ├── main.tsx
+│ └── index.css
+│
+├── tailwind.config.js
+├── postcss.config.js
+├── vite.config.ts
+├── package.json
+└── README.md
+
+Features
+Cryptocurrency Detailed Analysis Panel
+
+Select cryptocurrency from a dropdown (Bitcoin, Ethereum, Solana, etc.)
+
+Select time range:
+
+7 Days
+
+14 Days
+
+30 Days
+
+Displays:
+
+Historical Price Chart
+
+Trading Volume Chart
+
+Interactive tooltips on hover
+
+Graceful handling of empty or loading states
+
+Top Gainers & Losers Panel
+
+Shows:
+
+Top Gainer (24h)
+
+Top Loser (24h)
+
+Displays:
+
+Coin name & symbol
+
+Current price
+
+24h percentage change
+
+Color-coded UI (green for gainers, red for losers)
+
+Handles API failures safely without crashing
+
+🛠 Tech Stack
+Category Technology
+Frontend React.js + TypeScript
+Styling Tailwind CSS
+Charts Recharts
+API Client Axios
+Build Tool Vite
+API CoinGecko Public API
+🔗 API Endpoints Used (CoinGecko)
+Market Chart (Price & Volume)
+GET /coins/{id}/market_chart
+
+How to Run the Application Locally Prerequisites
+
+Node.js (v16 or higher)
+
+npm (comes with Node.js)
+
+Modern browser (Google Chrome recommended)
+
+Steps
+
+Clone the repository
+
+git clone https://github.com/Shyamprakash01/crypto-dashboard.git
+
+
+Navigate to the project directory
+
+cd crypto-dashboard
+
+
+Install project dependencies
+
+npm install
+
+
+Start the development server
+
+npm run dev
+
+
+Open the application in your browser
+
+http://localhost:5173/
+
+
+Author
+
+Shyamprakash A
+Frontend Developer – React / TypeScript / React Native
